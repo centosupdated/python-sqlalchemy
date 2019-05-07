@@ -14,22 +14,14 @@
 %global srcname SQLAlchemy
 
 Name:           python-sqlalchemy
-Version:        1.2.8
-Release:        6%{?dist}
+Version:        1.3.2
+Release:        1%{?dist}
 Summary:        Modular and flexible ORM library for python
 
 Group:          Development/Libraries
 License:        MIT
 URL:            http://www.sqlalchemy.org/
 Source0:        https://files.pythonhosted.org/packages/source/S/%{srcname}/%{srcname}-%{version}.tar.gz
-
-# There are DeprecationWarnings that prevent the tests from running on Python
-# 3.7 Those should be fixed upstream, we ignore them instead
-Patch0:         python-sqlalchemy-1.2.8-ignore-DeprecationWarning.patch
-
-# Fix tests for sqlite 3.24
-# https://github.com/zzzeek/sqlalchemy/pull/452
-Patch1:         python-sqlalchemy-1.2.8-sqlite-3.24.patch
 
 BuildRequires:  gcc
 
@@ -108,9 +100,6 @@ This package includes the python 3 version of the module.
 %prep
 %setup -n %{srcname}-%{version}
 
-%patch0 -p1 -b .ignore-DeprecationWarning
-%patch1 -p1 -b .sqlite-3.24
-
 %build
 %{?with_python2:%py2_build}
 
@@ -154,6 +143,14 @@ PYTHONPATH=. %{__python3} -m pytest test
 %endif # with python3
 
 %changelog
+* Fri Apr 05 2019 Charalampos Stratakis <cstratak@redhat.com> - 1.3.2-1
+- Rebase to 1.3.2 to fix CVE-2019-7164 and CVE-2019-7548
+Resolves: rhbz#1693978
+
+* Wed Apr 03 2019 Tomas Orsava <torsava@redhat.com> - 1.2.8-7
+- Bumping due to problems with modular RPM upgrade path (#1695587)
+- Related: rhbz#1693974
+
 * Tue Jul 31 2018 Lumír Balhar <lbalhar@redhat.com> - 1.2.8-6
 - Switch python3 coditions to bcond
 
