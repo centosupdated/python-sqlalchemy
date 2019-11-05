@@ -145,11 +145,7 @@ PYTHONPATH=. %{__python3} -m pytest test
 %changelog
 * Fri Apr 05 2019 Charalampos Stratakis <cstratak@redhat.com> - 1.3.2-1
 - Rebase to 1.3.2 to fix CVE-2019-7164 and CVE-2019-7548
-Resolves: rhbz#1693978
-
-* Wed Apr 03 2019 Tomas Orsava <torsava@redhat.com> - 1.2.8-7
-- Bumping due to problems with modular RPM upgrade path (#1695587)
-- Related: rhbz#1693974
+Resolves: rhbz#1695754
 
 * Tue Jul 31 2018 Lumír Balhar <lbalhar@redhat.com> - 1.2.8-6
 - Switch python3 coditions to bcond
