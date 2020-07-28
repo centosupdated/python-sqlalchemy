@@ -15,13 +15,19 @@
 
 Name:           python-sqlalchemy
 Version:        1.3.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Modular and flexible ORM library for python
 
 Group:          Development/Libraries
 License:        MIT
 URL:            http://www.sqlalchemy.org/
 Source0:        https://files.pythonhosted.org/packages/source/S/%{srcname}/%{srcname}-%{version}.tar.gz
+
+# Fold entities into existing joins when resolving FROM ambiguity.
+# This regression was introduced with the 1.3 sqlalchemy series.
+# Fixed upstream: https://github.com/sqlalchemy/sqlalchemy/commit/25a42e93f4ef5ce1a9f9c23fbcdea3e21a7b3f1a
+# Resolves: https://bugzilla.redhat.com/show_bug.cgi?id=1829932
+Patch0:         fix-regression-in-ambiguous-join-logic.patch
 
 BuildRequires:  gcc
 
@@ -99,6 +105,7 @@ This package includes the python 3 version of the module.
 
 %prep
 %setup -n %{srcname}-%{version}
+%patch0 -p1
 
 %build
 %{?with_python2:%py2_build}
@@ -143,6 +150,10 @@ PYTHONPATH=. %{__python3} -m pytest test
 %endif # with python3
 
 %changelog
+* Fri May 15 2020 Charalampos Stratakis <cstratak@redhat.com> - 1.3.2-2
+- Fix regression in ambiguous join logic
+Resolves: rhbz#1829932
+
 * Fri Apr 05 2019 Charalampos Stratakis <cstratak@redhat.com> - 1.3.2-1
 - Rebase to 1.3.2 to fix CVE-2019-7164 and CVE-2019-7548
 Resolves: rhbz#1695754
