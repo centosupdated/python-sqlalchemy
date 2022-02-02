@@ -16,7 +16,7 @@
     aiosqlite
 
 Name:           python-sqlalchemy
-Version:        1.4.26
+Version:        1.4.31
 # cope with pre-release versions containing tildes
 %global srcversion %{lua: srcversion, num = rpm.expand("%{version}"):gsub("~", ""); print(srcversion);}
 Release:        1%{?dist}
@@ -30,7 +30,6 @@ BuildRequires:  gcc
 BuildRequires:  python3-devel >= 3.6
 BuildRequires:  python3-greenlet
 BuildRequires:  python3-setuptools
-BuildRequires:  python3-mock
 BuildRequires:  python3-pytest
 %if %{with xdist}
 BuildRequires:  python3-pytest-xdist
@@ -81,7 +80,7 @@ This package includes the python 3 version of the module.
 # (--max-worker-restart=5 would end the test run after 5 crashing tests.)
 sed -i -e's/\(addopts = .*\) --max-worker-restart=5/\1/' setup.cfg
 
-# C9 have greenlet-0.4.17 which is excluded in setup.cfg
+# C9 have greenlet-1.4.17 which is excluded in setup.cfg
 sed -i 's/greenlet.*/greenlet/g' setup.cfg
 
 %build
@@ -100,7 +99,6 @@ PYTHONPATH=. %{__python3} -m pytest test -k "not test_contextvars" \
 --numprocesses=auto
 %endif
 
-
 %files doc
 %doc doc examples
 
@@ -110,6 +108,19 @@ PYTHONPATH=. %{__python3} -m pytest test -k "not test_contextvars" \
 %{python3_sitearch}/*
 
 %changelog
+* Fri Jan 21 2022 Nils Philippsen <nils@tiptoe.de> - 1.4.31-1
+- version 1.4.31
+
+* Thu Dec 23 2021 Nils Philippsen <nils@tiptoe.de> - 1.4.29-1
+- version 1.4.29
+
+* Wed Dec 15 2021 Nils Philippsen <nils@tiptoe.de> - 1.4.28-1
+- version 1.4.28
+- remove build dependency on python3-mock
+
+* Fri Nov 12 2021 Nils Philippsen <nils@tiptoe.de> - 1.4.27-1
+- version 1.4.27
+
 * Tue Oct 26 2021 Joel Capitao <jcapitao@redhat.com> - 1.4.26-1
 - Update to 1.4.26. Fixes rhbz#2015705
 
