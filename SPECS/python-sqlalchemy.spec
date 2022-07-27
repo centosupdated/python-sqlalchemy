@@ -1,9 +1,5 @@
-# when bootstrapping Python, pytest-xdist is not yet available (also not yet in EPEL9)
-%if ! 0%{?rhel} || 0%{?rhel} > 9
+# when bootstrapping Python, pytest-xdist is not yet available
 %bcond_without xdist
-%else
-%bcond_with xdist
-%endif
 
 %global srcname SQLAlchemy
 
@@ -20,10 +16,10 @@
     aiosqlite
 
 Name:           python-sqlalchemy
-Version:        1.4.36
+Version:        1.4.39
 # cope with pre-release versions containing tildes
 %global srcversion %{lua: srcversion, num = rpm.expand("%{version}"):gsub("~", ""); print(srcversion);}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Modular and flexible ORM library for python
 
 License:        MIT
@@ -105,6 +101,24 @@ PYTHONPATH=. %{__python3} -m pytest test \
 %{python3_sitearch}/*
 
 %changelog
+* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.39-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
+* Fri Jun 24 2022 Nils Philippsen <nils@tiptoe.de> - 1.4.39-1
+- version 1.4.39
+
+* Fri Jun 24 2022 Nils Philippsen <nils@tiptoe.de> - 1.4.38-1
+- version 1.4.38
+
+* Tue Jun 14 2022 Python Maint <python-maint@redhat.com> - 1.4.37-2
+- Rebuilt for Python 3.11
+
+* Wed Jun 08 2022 Nils Philippsen <nils@tiptoe.de>
+- Generally BR: python3-pytest-xdist, also on EL9
+
+* Wed Jun 01 2022 Nils Philippsen <nils@tiptoe.de> - 1.4.37-1
+- version 1.4.37
+
 * Wed Apr 27 2022 Nils Philippsen <nils@tiptoe.de> - 1.4.36-1
 - version 1.4.36
 
