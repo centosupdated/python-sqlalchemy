@@ -1,3 +1,4 @@
+
 # Mypy plugin is deprecated in 2.0. mypy is not in RHEL.
 %bcond mypy %{undefined rhel}
 
@@ -8,8 +9,8 @@
 %bcond asyncmy 0
 %endif
 
-# Tests crash when being run by pytest-xdist
-%bcond xdist 0
+# Whether to run tests in parallel
+%bcond xdist %{undefined rhel}
 
 %global srcname SQLAlchemy
 %global canonicalname %{py_dist_name %{srcname}}
@@ -33,10 +34,10 @@
 %endif
 
 Name:           python-%{canonicalname}
-Version:        2.0.29
+Version:        2.0.30
 # cope with pre-release versions containing tildes
 %global srcversion %{lua: srcversion, num = rpm.expand("%{version}"):gsub("~", ""); print(srcversion);}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Modular and flexible ORM library for Python
 
 License:        MIT
@@ -142,6 +143,12 @@ done > doc-files.txt
 %doc README.rst
 
 %changelog
+* Fri May 17 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 2.0.30-2
+- Run tests serially on RHEL
+
+* Mon May 13 2024 Nils Philippsen <nils@tiptoe.de> - 2.0.30-1
+- Update to 2.0.30
+
 * Sun Mar 24 2024 Nils Philippsen <nils@tiptoe.de> - 2.0.29-1
 - Update to 2.0.29
 
