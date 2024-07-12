@@ -16,28 +16,36 @@
 %global canonicalname %{py_dist_name %{srcname}}
 
 %if %{undefined rhel}
+# mssql_pyodbc, postgresql_pg8000, aioodbc extras removed to unblock the Python 3.13 rebuild
+# TODO add them back once ready
+%if 0%{?python3_version_nodots} == 313
+%bcond py313quirk 1
+%else
+%bcond py313quirk 0
+%endif
+
 %global python_pkg_extras \
     asyncio \
     mssql_pymssql \
-    mssql_pyodbc \
+    %{!?with_py313quirk:mssql_pyodbc} \
     mysql \
     mysql_connector \
     %{?with_mypy:mypy} \
     postgresql \
-    postgresql_pg8000 \
+    %{!?with_py313quirk:postgresql_pg8000} \
     postgresql_asyncpg \
     pymysql \
     aiomysql \
-    aioodbc \
+    %{!?with_py313quirk:aioodbc} \
     aiosqlite \
     %{?with_asyncmy:asyncmy}
 %endif
 
 Name:           python-%{canonicalname}
-Version:        2.0.30
+Version:        2.0.31
 # cope with pre-release versions containing tildes
 %global srcversion %{lua: srcversion, num = rpm.expand("%{version}"):gsub("~", ""); print(srcversion);}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Modular and flexible ORM library for Python
 
 License:        MIT
@@ -143,6 +151,21 @@ done > doc-files.txt
 %doc README.rst
 
 %changelog
+* Sun Jun 23 2024 Nils Philippsen <nils@tiptoe.de> - 2.0.31-1
+- Update to 2.0.31
+
+* Sun Jun 23 2024 Nils Philippsen <nils@tiptoe.de> - 2.0.30-6
+- Unblock leaf extras for Python != 3.13
+
+* Sun Jun 09 2024 Python Maint <python-maint@redhat.com> - 2.0.30-5
+- Rebuilt for Python 3.13
+
+* Sun Jun 09 2024 Miro Hrončok <miro@hroncok.cz> - 2.0.30-4
+- Remove leaf extras: mssql_pyodbc, postgresql_pg8000, aioodbc
+
+* Sun Jun 09 2024 Miro Hrončok <miro@hroncok.cz> - 2.0.30-3
+- Backport an upstream commit to fix build with Python 3.13
+
 * Fri May 17 2024 Yaakov Selkowitz <yselkowi@redhat.com> - 2.0.30-2
 - Run tests serially on RHEL
 
