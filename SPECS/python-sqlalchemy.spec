@@ -1,6 +1,8 @@
 
 # Mypy plugin is deprecated in 2.0. mypy is not in RHEL.
-%bcond mypy %{undefined rhel}
+# Some mypy plugin tests fail with mypy 1.14.1:
+# https://github.com/sqlalchemy/sqlalchemy/issues/12287
+%bcond mypy 0
 
 # The asyncmy Python package isn’t available in x86 (32bit)
 %ifnarch %ix86
@@ -42,7 +44,7 @@
 %endif
 
 Name:           python-%{canonicalname}
-Version:        2.0.36
+Version:        2.0.37
 # cope with pre-release versions containing tildes
 %global srcversion %{lua: srcversion, num = rpm.expand("%{version}"):gsub("~", ""); print(srcversion);}
 Release:        1%{?dist}
@@ -149,6 +151,13 @@ done > doc-files.txt
 %doc README.rst
 
 %changelog
+* Wed Jan 29 2025 Nils Philippsen <nils@tiptoe.de> - 2.0.37-1
+- Update to 2.0.37
+- Disable mypy plugin tests as some fail with mypy 1.14.1
+
+* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.36-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
+
 * Wed Oct 16 2024 Nils Philippsen <nils@tiptoe.de> - 2.0.36-1
 - Update to 2.0.36
 
