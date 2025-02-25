@@ -44,7 +44,7 @@
 %endif
 
 Name:           python-%{canonicalname}
-Version:        2.0.37
+Version:        2.0.38
 # cope with pre-release versions containing tildes
 %global srcversion %{lua: srcversion, num = rpm.expand("%{version}"):gsub("~", ""); print(srcversion);}
 Release:        1%{?dist}
@@ -151,6 +151,9 @@ done > doc-files.txt
 %doc README.rst
 
 %changelog
+* Mon Feb 10 2025 Nils Philippsen <nils@tiptoe.de> - 2.0.38-1
+- Update to 2.0.38
+
 * Wed Jan 29 2025 Nils Philippsen <nils@tiptoe.de> - 2.0.37-1
 - Update to 2.0.37
 - Disable mypy plugin tests as some fail with mypy 1.14.1
